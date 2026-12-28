@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      # CPU-only torch in CI: the default Linux wheel pulls ~2 GB of CUDA libraries
+      - run: uv sync --no-install-package torch
+      - run: uv pip install "torch==$(uv tree --package torch --depth 0 | awk '/^torch/{print $2}' | tr -d v)" --index-url https://download.pytorch.org/whl/cpu
+      - name: lint
+        run: uv run --no-sync ruff check src tests
+      - name: unit tests
+        run: uv run --no-sync pytest -q
+      - name: pipeline smoke test (train -> evaluate -> dropout matrix on a tiny budget)
+        run: |
+          uv run --no-sync fusiondetect train --variant lidar,gated --iterations 10 --workers 2 --run-dir runs/ci
+          uv run --no-sync fusiondetect evaluate --run-dir runs/ci --scenes 2 --workers 2

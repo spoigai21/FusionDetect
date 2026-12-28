@@ -1,0 +1,46 @@
+[project]
+name = "fusiondetect"
+version = "0.1.0"
+description = "Multi-modal (camera, LiDAR, radar) 3D detection service that survives losing a sensor"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "torch>=2.3",
+    "pillow>=10.0",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+deploy = ["onnx>=1.16", "onnxruntime>=1.18", "onnxscript>=0.1"]
+nuscenes = ["nuscenes-devkit>=1.1.11"]
+tensorrt = ["tensorrt>=10.0", "pycuda>=2024.1"]
+
+[project.scripts]
+fusiondetect = "fusiondetect.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.5", "onnx>=1.16", "onnxruntime>=1.18", "onnxscript>=0.1"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fusiondetect"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv]
+# nuscenes-devkit 1.1.11 pins shapely<2 and matplotlib<3.6, which have no wheels for Python 3.12 on arm64;
+# the devkit works with current versions of both.
+override-dependencies = ["shapely>=2", "matplotlib>=3.8"]

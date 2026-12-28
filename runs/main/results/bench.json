@@ -1,0 +1,104 @@
+{
+ "variant": "gated",
+ "data": "SyntheticScene",
+ "num_cameras": 4,
+ "image_hw": [
+  96,
+  160
+ ],
+ "agreement_reference": "torch-cpu fp32",
+ "rows": [
+  {
+   "backend": "torch-mps",
+   "precision": "fp32",
+   "device": "Apple M5 (GPU via MPS)",
+   "network_ms_median": 16.286374884657562,
+   "network_ms_p95": 17.298045626375824,
+   "mAP_healthy": 0.922,
+   "mAP_lidar_rain": 0.8811,
+   "agreement_healthy": 0.9942,
+   "agreement_lidar_rain": 0.9918
+  },
+  {
+   "backend": "torch-mps",
+   "precision": "fp16",
+   "device": "Apple M5 (GPU via MPS)",
+   "network_ms_median": 8.9136459864676,
+   "network_ms_p95": 9.104058018419892,
+   "mAP_healthy": 0.922,
+   "mAP_lidar_rain": 0.8809,
+   "agreement_healthy": 0.9942,
+   "agreement_lidar_rain": 0.9916
+  },
+  {
+   "backend": "torch-cpu",
+   "precision": "fp32",
+   "device": "Apple M5 (CPU)",
+   "network_ms_median": 100.75052105821669,
+   "network_ms_p95": 104.86355199245736,
+   "mAP_healthy": 0.922,
+   "mAP_lidar_rain": 0.8811,
+   "agreement_healthy": 0.9942,
+   "agreement_lidar_rain": 0.9918
+  },
+  {
+   "backend": "onnxruntime-cpu",
+   "precision": "fp32",
+   "device": "Apple M5 (CPU)",
+   "network_ms_median": 70.7241459749639,
+   "network_ms_p95": 72.71993377944455,
+   "mAP_healthy": 0.922,
+   "mAP_lidar_rain": 0.8811,
+   "agreement_healthy": 0.9942,
+   "agreement_lidar_rain": 0.9918
+  },
+  {
+   "backend": "onnxruntime-cpu",
+   "precision": "fp16",
+   "device": "Apple M5 (CPU)",
+   "network_ms_median": 71.70697941910475,
+   "network_ms_p95": 74.7860292554833,
+   "mAP_healthy": 0.922,
+   "mAP_lidar_rain": 0.881,
+   "agreement_healthy": 0.9942,
+   "agreement_lidar_rain": 0.9918
+  },
+  {
+   "backend": "onnxruntime-cpu",
+   "precision": "int8",
+   "device": "Apple M5 (CPU)",
+   "network_ms_median": 37.50839550048113,
+   "network_ms_p95": 42.20804814249277,
+   "mAP_healthy": 0.9188,
+   "mAP_lidar_rain": 0.8062,
+   "agreement_healthy": 0.9826,
+   "agreement_lidar_rain": 0.907
+  }
+ ],
+ "skipped": [
+  {
+   "backend": "tensorrt",
+   "precision": "fp32",
+   "reason": "no NVIDIA GPU / TensorRT on this machine, or engine not built"
+  },
+  {
+   "backend": "tensorrt",
+   "precision": "fp16",
+   "reason": "no NVIDIA GPU / TensorRT on this machine, or engine not built"
+  },
+  {
+   "backend": "tensorrt",
+   "precision": "int8",
+   "reason": "no NVIDIA GPU / TensorRT on this machine, or engine not built"
+  }
+ ],
+ "end_to_end": {
+  "health_gate_ms": 1.867,
+  "preprocess_ms": 4.525,
+  "network_ms": 17.274,
+  "decode_ms": 0.538,
+  "total_ms": 24.281,
+  "frames_per_second": 41.18,
+  "device": "Apple M5 (GPU via MPS)"
+ }
+}
